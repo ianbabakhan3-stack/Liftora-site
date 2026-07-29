@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  --background: hsl(0 0% 0%);
+  /* Pure Black */
+  --foreground: hsl(0 0% 95%);
+
+  --card: hsl(0 0% 8%);
+  --card-foreground: hsl(0 0% 95%);
+
+  --popover: hsl(0 0% 8%);
+  --popover-foreground: hsl(0 0% 95%);
+
+  --primary: hsl(4 57% 61%);
+  /* Copper */
+  --primary-foreground: hsl(0 0% 100%);
+
+  --secondary: hsl(0 0% 12%);
+  --secondary-foreground: hsl(0 0% 95%);
+
+  --muted: hsl(0 0% 15%);
+  --muted-foreground: hsl(0 0% 60%);
+
+  --accent: hsl(3 44% 38%);
+  /* Rust */
+  --accent-foreground: hsl(0 0% 95%);
+
+  --destructive: hsl(0 72% 51%);
+  --destructive-foreground: hsl(0 0% 95%);
+
+  --border: hsl(0 0% 20%);
+  --input: hsl(0 0% 20%);
+  --ring: hsl(4 57% 61%);
+
+  --radius: 0.75rem;
+
+  /* Liftora Copper Theme */
+  --gold: hsl(4 57% 61%);
+  /* Copper (replacing Gold) */
+  --gold-glow: hsl(4 100% 70%);
+  --crimson: hsl(3 44% 38%);
+  /* Rust (replacing Crimson) */
+  --dark-bg: hsl(0 0% 0%);
+  --dark-surface: hsl(0 0% 8%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-gold: var(--gold);
+  --color-gold-glow: var(--gold-glow);
+  --color-crimson: var(--crimson);
+
+  --radius-radius: var(--radius);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+@layer utilities {
+  .bg-gradient-gold {
+    background-image: linear-gradient(180deg, hsl(4 57% 61%), hsl(3 44% 38%));
+  }
+
+  .bg-gradient-crimson {
+    background-image: linear-gradient(180deg, hsl(3 44% 38%), hsl(0 30% 20%));
+  }
+
+  .shadow-gold {
+    box-shadow: 0 0 40px hsl(4 57% 61% / 0.3);
+  }
+
+  .text-gold {
+    color: var(--gold);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .rotate-y-6 {
+    transform: rotateY(6deg);
+  }
+
+  .rotate-y-12 {
+    transform: rotateY(12deg);
+  }
+}
